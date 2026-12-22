@@ -25,6 +25,7 @@ const patient = require('../services/patient.service');
 const config = require('../config');
 
 const { BTN_GUIDE } = require('./qollanma.bot');
+const { BTN_RESULTS } = require('./natija.bot');
 
 const BTN_NAVBAT = '📝 Navbat olish';
 const BTN_MY = '📋 Mening navbatlarim';
@@ -39,6 +40,7 @@ const PENDING_MARK = ' | ⏳ To\'lov kutilmoqda';
 const mainMenu = new Keyboard()
     .text(BTN_NAVBAT).row()
     .text(BTN_MY).row()
+    .text(BTN_RESULTS).row()
     .text(BTN_GUIDE)
     .resized();
 

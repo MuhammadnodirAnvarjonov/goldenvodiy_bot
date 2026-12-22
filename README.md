@@ -17,7 +17,8 @@ davom etadi; bu servis internetga qaraydigan qismlarni bajaradi.
 ## Nima qiladi
 
 1. **Telegram bot** (long-polling) — bemor telefon raqami bilan ro'yxatdan
-   o'tadi, onlayn navbat oladi, navbatlarini ko'radi/bekor qiladi.
+   o'tadi, onlayn navbat oladi, navbatlarini ko'radi/bekor qiladi,
+   "📄 Mening natijalarim" bo'limida tekshiruv natijalarini PDF qilib oladi.
 2. **Payme Merchant API** — `POST /api/payme`
    Callback: `https://payments.goldenvodiyclinic.uz/api/payme`
 3. **Click SHOP API** — `POST /api/click` (Prepare va Complete bitta URL,
@@ -48,6 +49,15 @@ systemd qayta ishga tushiraveradi — tunel qaytgach o'zi tiklanadi.
 Klinika bazasida yangi jadval kerak: `click_transaction` — klinika backend
 papkasida `db-migrate up` bajarilganda yaratiladi
 (migrations/20260925090000-click-merchant-api.js).
+
+**Natijalar (PDF)**: bot PDF yasamaydi va klinika backend'iga murojaat qila
+olmaydi. Bemor natijani tanlaganda bot `bot_result_request` jadvaliga so'rov
+qo'shadi; klinikadagi backend (`src/cron/bot-result-worker.js`) uni olib, PDF
+yasaydi va o'z Bot API klienti orqali bemorga yuboradi. Backend 60 soniyada
+javob bermasa bot so'rovni yopib, bemorga xabar beradi. Jadval klinika backend
+papkasidagi migratsiya bilan yaratiladi (migrations/20261215120000-bot-result-request.js)
+— botning yangi versiyasini serverga qo'yishdan OLDIN migratsiya qo'llangan va
+backend yangilangan bo'lishi kerak.
 
 ## Yangilash (deploy) — faqat git orqali
 

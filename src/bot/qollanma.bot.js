@@ -14,7 +14,8 @@ const CAPTION =
     '2️⃣ Klinika bazasida bo\'lmasangiz — F.I.O va tug\'ilgan kuningizni kiritib ro\'yxatdan o\'ting\n' +
     '3️⃣ "📝 Navbat olish" → hizmat, kun va navbat raqamini tanlang\n' +
     '4️⃣ Bron to\'lovini to\'lang — navbatingiz tasdiqlanadi\n\n' +
-    '"📋 Mening navbatlarim" bo\'limida navbatlaringizni ko\'rishingiz mumkin.';
+    '"📋 Mening navbatlarim" bo\'limida navbatlaringizni ko\'rishingiz mumkin.\n' +
+    '"📄 Mening natijalarim" bo\'limida tekshiruv natijalaringizni PDF shaklida yuklab olishingiz mumkin.';
 
 let cachedFileId = null;
 

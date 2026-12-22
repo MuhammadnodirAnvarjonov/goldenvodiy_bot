@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { registerNavbat, mainMenu } = require('./navbat.bot');
 const { registerGuide, BTN_GUIDE } = require('./qollanma.bot');
+const { registerResults } = require('./natija.bot');
 const { registerPatientPick, handleVerifiedPhone, greetOrPick } = require('./patientpick.bot');
 const {
     registerSelfRegistration,
@@ -57,6 +58,10 @@ function botMessage(bot){
     // handlerlardan OLDIN, jarayondagi matnli javoblarni ushlab olishi uchun
     registerSelfRegistration(bot, mainMenu);
     registerPatientPick(bot, mainMenu);
+
+    // "Mening natijalarim" — tekshiruv natijalarini PDF qilib olish
+    // (umumiy message handleridan OLDIN, navbat handerlari kabi)
+    registerResults(bot, mainMenu);
 
     // Onlayn navbat handerlari — umumiy message handleridan OLDIN turishi shart,
     // aks holda menyu tugmalari umumiy handlerga tushib ketadi
